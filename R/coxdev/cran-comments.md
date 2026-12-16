@@ -1,11 +1,17 @@
 ## Submission
 
-This is an update of coxdev (0.4.0 to 0.4.1). It makes two changes:
+This is an update of coxdev, from 0.4.0 to 0.5.0 (0.4.1 was not submitted).
+
+* New: survival curves at a fixed linear predictor (`survfit()`), martingale
+  and deviance residuals, and the log partial likelihood.
+
+* A change of interface: a method called without `sample_weight` now uses the
+  object's current weights rather than weights of one. No CRAN package depends
+  on coxdev, so nothing on CRAN is affected.
 
 * The header-only C++ library in `inst/include` is now in `namespace coxdev`,
   so packages that use it through `LinkingTo` share no global names with it.
-  No CRAN package depends on coxdev yet, so nothing on CRAN is affected; we
-  make the change now, before glmnet starts using the library.
+  We make the change now, before glmnet starts using the library.
 
 * License change: from GPL (>= 3) to GPL-2. All copyright holders (the three
   authors) agree to it. It lets glmnet (GPL-2) link to the C++ library through

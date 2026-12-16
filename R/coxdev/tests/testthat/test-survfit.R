@@ -5,7 +5,6 @@
 skip_if_not_installed("survival")
 
 test_that("survfit, the residuals and the loglik agree with survival", {
-  skip_if_survival_broken()   # see helper-survival.R
   set.seed(31)
   for (tie_breaking in c("efron", "breslow")) {
     for (start in c(FALSE, TRUE)) {
