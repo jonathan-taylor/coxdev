@@ -21,6 +21,9 @@
 * The C++ library is in `namespace coxdev` (`coxdev::CoxDeviance` etc.), so
   a package using it with `LinkingTo: coxdev` shares no global names with it.
 * The R package is licensed under the GPL-2 (it was GPL (>= 3)).
+* The tests and the vignette compare with survival on every R again (0.4.0
+  skipped those comparisons where survival's `model.matrix()` failed on
+  R-devel).
 
 # coxdev 0.4.0
 
