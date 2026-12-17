@@ -106,16 +106,6 @@ with covariates `x0` is `exp(-cumulative_hazard * exp(sum(x0 * b)))`:
 ```{r}
 H <- cox$baseline_hazard(eta_hat)
 head(H)
-```
-
-```{r, include = FALSE}
-# survival::basehaz() fails on some R-devel builds (October 2026, in
-# stats::delete.response(), as in survival's own CRAN check): the comparison
-# below is then left out. TODO: remove once survival's R-devel checks pass.
-basehaz_works <- !inherits(try(basehaz(fit, centered = FALSE), silent = TRUE), "try-error")
-```
-
-```{r, eval = basehaz_works}
 bh <- basehaz(fit, centered = FALSE)
 all.equal(H$cumulative_hazard, bh$hazard[match(H$time, bh$time)])
 ```

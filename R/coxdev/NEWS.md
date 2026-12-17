@@ -15,8 +15,13 @@
   `residuals.coxph`'s `"martingale"` and `"deviance"`.
 * The result of `compute()` has `loglik`, the log partial likelihood
   (`coxph`'s `loglik`).
+* The tests and the vignette compare with survival on every R again (0.4.0
+  skipped those comparisons where survival's `model.matrix()` failed on
+  R-devel).
 
 # coxdev 0.4.1
+
+Not released on CRAN; its changes are in 0.5.0.
 
 * The C++ library is in `namespace coxdev` (`coxdev::CoxDeviance` etc.), so
   a package using it with `LinkingTo: coxdev` shares no global names with it.
